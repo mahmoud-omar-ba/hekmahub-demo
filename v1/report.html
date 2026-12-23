@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HekmaHUB v1 - decision sign-off</title>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="mark-chip"><svg width="24" height="24" viewBox="0 0 512 512" aria-hidden="true"><g transform="translate(1.2406 0.7420) scale(0.997101)"><path d="M 305.25 120.68 A 144 144 0 0 1 305.25 391.32" fill="none" stroke="#0E7490" stroke-width="56" stroke-linecap="round"/><path d="M 206.75 391.32 A 144 144 0 0 1 206.75 120.68" fill="none" stroke="#0E7490" stroke-width="56" stroke-linecap="round"/><circle cx="256" cy="256" r="44" fill="#06B6D4"/></g></svg></span>
+      <span class="brand-name">HekmaHUB</span>
+      <span class="brand-tag">The hub for payers, providers and patients</span>
+    </a>
+    <span class="spacer"></span>
+    <span class="version-chip">Version <b>1</b> &middot; proposed model</span>
+    <span class="who"><span class="avatar">AA</span><span class="name">Abeer Al Shammari</span></span>
+  </header>
+
+  <div class="layout">
+    <nav class="sidenav">
+      <div class="group">
+        <div class="group-label">Version 1</div>
+        <a href="index.html">Overview</a>
+        <a href="order-intake.html">Request intake</a>
+        <a href="worklist.html">Requests and decisions</a>
+        <a href="report.html" class="active">Decision sign-off</a>
+      </div>
+      <div class="group">
+        <div class="group-label">Later versions</div>
+        <a href="../v2/index.html">v2 - functional spec</a>
+        <a href="../v3/index.html">v3 - working demo</a>
+      </div>
+    </nav>
+
+    <main class="main">
+      <div class="breadcrumb"><a href="worklist.html">Requests</a> / <span>ACC-26-1019</span></div>
+      <div class="page-head">
+        <div>
+          <h1>CT abdomen and pelvis</h1>
+          <p class="sub">Sultan Al Harbi &middot; MBN-3041 &middot; requested by Fahad Al Otaibi, King Salman Hospital.</p>
+        </div>
+        <div class="actions">
+          <button class="btn secondary" type="button">Save draft</button>
+          <button class="btn" type="button">Sign decision</button>
+        </div>
+      </div>
+
+      <div class="doc">
+        <div class="doc-head">
+          <div>
+            <div class="t">HekmaHUB Riyadh</div>
+            <div class="s">Coverage decision &middot; CT abdomen and pelvis</div>
+          </div>
+          <div style="text-align:right">
+            <div class="t">ACC-26-1019</div>
+            <div class="s">14 December 2026</div>
+          </div>
+        </div>
+
+        <dl>
+          <dt>Beneficiary</dt><dd>Nourhan Emad &middot; Female, 34</dd>
+          <dt>Member number</dt><dd>MBN-3041</dd>
+          <dt>Eligibility check</dt><dd>National Guard Health - Inpatient admission &middot; NGH-1</dd>
+          <dt>Provider</dt><dd>Fahad Al Otaibi, King Salman Hospital</dd>
+          <dt>Priority</dt><dd><span class="badge stat">STAT</span> ordered 06:20</dd>
+          <dt>Reason for the request</dt><dd>Admission for observation and treatment, planned stay of two nights.</dd>
+        </dl>
+
+        <h4>Checks carried out</h4>
+        <p>Policy status, contribution history, waiting period, service category and network checked against the payer's eligibility service; the treating doctor checked against the provider register.</p>
+
+        <h4>What the checks found</h4>
+        <p>Policy active and contributions paid to the service date. The member is eligible for inpatient admission. The waiting period has been served. No exclusion applies to the diagnosis given. The provider is in network and the treating doctor is registered.</p>
+
+        <h4>Decision</h4>
+        <div class="impression">Approved for two nights as an inpatient at King Salman Hospital, with a 20 per cent co-payment collected by the provider.</div>
+
+        <div class="signature">
+          <div>
+            <div class="sig-name">S. Fahmy</div>
+            <div>Abeer Al Shammari &middot; Medical reviewer &middot; MBBS, MRCP</div>
+          </div>
+          <div class="right tiny">Not signed yet</div>
+        </div>
+      </div>
+
+      <p class="tiny muted" style="margin-top:16px">Version 1: the signature button does nothing. Status changes,
+        attestation and the addendum arrive in the later versions.</p>
+    </main>
+  </div>
+</div>
+</body>
+</html>

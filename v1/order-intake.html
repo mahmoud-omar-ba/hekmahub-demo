@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HekmaHUB v1 - request intake</title>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="mark-chip"><svg width="24" height="24" viewBox="0 0 512 512" aria-hidden="true"><g transform="translate(1.2406 0.7420) scale(0.997101)"><path d="M 305.25 120.68 A 144 144 0 0 1 305.25 391.32" fill="none" stroke="#0E7490" stroke-width="56" stroke-linecap="round"/><path d="M 206.75 391.32 A 144 144 0 0 1 206.75 120.68" fill="none" stroke="#0E7490" stroke-width="56" stroke-linecap="round"/><circle cx="256" cy="256" r="44" fill="#06B6D4"/></g></svg></span>
+      <span class="brand-name">HekmaHUB</span>
+      <span class="brand-tag">The hub for payers, providers and patients</span>
+    </a>
+    <span class="spacer"></span>
+    <span class="version-chip">Version <b>1</b> &middot; proposed model</span>
+    <span class="who"><span class="avatar">AA</span><span class="name">Abeer Al Shammari</span></span>
+  </header>
+
+  <div class="layout">
+    <nav class="sidenav">
+      <div class="group">
+        <div class="group-label">Version 1</div>
+        <a href="index.html">Overview</a>
+        <a href="order-intake.html" class="active">Request intake</a>
+        <a href="worklist.html">Requests and decisions</a>
+        <a href="report.html">Decision sign-off</a>
+      </div>
+      <div class="group">
+        <div class="group-label">Later versions</div>
+        <a href="../v2/index.html">v2 - functional spec</a>
+        <a href="../v3/index.html">v3 - working demo</a>
+      </div>
+    </nav>
+
+    <main class="main">
+      <div class="breadcrumb"><a href="index.html">Overview</a> / <span>New request</span></div>
+      <div class="page-head">
+        <div>
+          <h1>New imaging request</h1>
+          <p class="sub">Raised by Dr Mona Helmy, Helmy Family Clinic, for Nourhan Emad.</p>
+        </div>
+        <div class="actions">
+          <button class="btn secondary" type="button">Save draft</button>
+          <button class="btn" type="button">Send request</button>
+        </div>
+      </div>
+
+      <div class="patient-banner" style="margin-bottom:16px">
+        <div>
+          <div class="who-name">Nourhan Emad</div>
+          <div class="meta">
+            <span>MBN-3041</span><span>Male, 42</span><span>Born 11 Feb 1984</span><span>+966 55 301 8842</span>
+          </div>
+        </div>
+        <div class="flags"><span class="badge">No known allergies</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>Service</h2><span class="hint">Sent to HekmaHUB Riyadh</span></div>
+        <div class="card-body">
+          <div class="form-grid">
+            <div class="field">
+              <label for="modality">Payer</label>
+              <select id="modality"><option>NGH - National Guard Health</option>
+                <option>BUP - Bupa Arabia</option>
+                <option selected>TAW - Tawuniya</option>
+                <option>MDN - MedNet</option></select>
+            </div>
+            <div class="field">
+              <label for="bodypart">Service category</label>
+              <select id="bodypart"><option>Inpatient admission</option>
+                <option>Day surgery</option>
+                <option selected>Outpatient consultation</option>
+                <option>Imaging</option>
+                <option>Laboratory</option></select>
+            </div>
+            <div class="field span2">
+              <label for="indication">Reason for the request</label>
+              <textarea id="indication">Specialist consultation for a condition that has not settled with first-line treatment. Provider asks for cover before the appointment on 20 December.</textarea>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="field" style="margin-bottom:14px">
+            <span class="label">Priority</span>
+            <div class="radio-cards"><label class="radio-card"><input type="radio" name="priority" checked><span><b>Standard</b><small>Within two working days</small></span></label>
+              <label class="radio-card"><input type="radio" name="priority"><span><b>Priority</b><small>Within one working day</small></span></label>
+              <label class="radio-card"><input type="radio" name="priority"><span><b>Urgent</b><small>Within four hours</small></span></label></div>
+          </div>
+
+          <div class="field" style="margin-bottom:14px">
+            <span class="label">service date</span>
+            <div class="checks"><label class="check"><input type="radio" name="slot" checked><span><b>Thursday 17 Dec, 09:40</b> &middot; Desk 1, Riyadh &middot; 40 minutes</span></label>
+              <label class="check"><input type="radio" name="slot"><span><b>Thursday 17 Dec, 11:00</b> &middot; Desk 1, Riyadh &middot; 40 minutes</span></label>
+              <label class="check"><input type="radio" name="slot"><span><b>Thursday 17 Dec, 12:20</b> &middot; Desk 1, Riyadh &middot; 40 minutes</span></label></div>
+          </div>
+
+          <div class="field">
+            <label for="notes">Notes to the coordination team</label>
+            <textarea id="notes" style="min-height:64px" placeholder="Anything the officer should know before the service date"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>Safety questions</h2></div>
+        <div class="card-body">
+          <div class="checks"><label class="check"><input type="checkbox"><span>Policy number matches the payer's record.</span></label>
+            <label class="check"><input type="checkbox"><span>Member identity checked.</span></label>
+            <label class="check"><input type="checkbox"><span>Provider in network.</span></label></div>
+        </div>
+      </div>
+
+      <p class="tiny muted" style="margin-top:16px">Version 1: the form is static. Nothing is saved and nothing is checked.</p>
+    </main>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,78 @@
+"Case ID","Flow","Type","Title","Precondition","Steps","Expected result","Result"
+"UAT-101","1 - Intake","Happy path","Submit a request for an existing member","The demo is open on v3/intake.html.","1. Type part of a member's name in the search box.
+2. Choose the first result.
+3. Choose the payer and the service category.
+4. Write the reason for the request.
+5. Press Review the request.
+6. Confirm the member checks.
+7. Send the request.","A confirmation shows a request number in the form REQ-26-nnnn, and the request appears at the top of the request list.","Not run"
+"UAT-102","1 - Intake","Negative","The reason cannot be left empty","A member has been chosen and the form is open.","1. Leave the reason empty.
+2. Press Review the request.","The reason field is marked in red with an explanation and the review step does not open.","Not run"
+"UAT-103","1 - Intake","Negative","The member checks must be confirmed","A payer that needs medical review is chosen.","1. Fill in the reason.
+2. Press Review the request without confirming the checks.","A warning explains that the member checks must be confirmed and the request is not sent.","Not run"
+"UAT-104","1 - Intake","Happy path","Register a member who is not in the dataset","The intake screen is open.","1. Search for a name that does not exist.
+2. Press Register a new member.
+3. Fill in the fields.
+4. Save.","The new member is selected with a member number in the form MBN-nnnn and the request can continue.","Not run"
+"UAT-105","1 - Intake","Boundary","An urgent request needs a reason","The form is open with a member chosen.","1. Choose Urgent.
+2. Leave the reason empty.
+3. Press Review.","The request is held and the screen asks for a written reason for the urgent priority.","Not run"
+"UAT-106","2 - Requests","Happy path","Filter the request list by status","The request list is open.","1. Choose a status in the Status filter.
+2. Read the list and the counts.","Only requests with that status are listed and the counts change to match.","Not run"
+"UAT-107","2 - Requests","Happy path","Search by member number","The request list is open.","1. Type a member number (MBN-nnnn) in the search box.","Only that member's requests are listed.","Not run"
+"UAT-108","2 - Requests","Negative","An empty result is explained","The request list is open.","1. Type a string that matches nothing.","An empty state says nothing matched and offers to clear the filters.","Not run"
+"UAT-109","2 - Requests","Permission","A provider sees only their own requests","The request list is open.","1. Switch the user to the provider in the header.
+2. Read the list.","Only that provider's requests are listed and the status actions are not offered.","Not run"
+"UAT-110","2 - Requests","Permission","A reviewer cannot confirm eligibility","The request list is open.","1. Switch to a medical reviewer.
+2. Open a request waiting for information.","The eligibility action is not offered; the screen says which role may take it.","Not run"
+"UAT-111","2 - Requests","Happy path","Record information received","Signed in as a coordination officer, a request is at Information requested.","1. Open the request.
+2. Press Mark information received.","The status becomes Information requested with the documents recorded, the audit trail gains an entry with the officer's name and the time, and the list shows the new status.","Not run"
+"UAT-112","2 - Requests","Happy path","Record eligibility confirmed","A request is at Information requested.","1. Press Record eligibility confirmed.","The status becomes Eligibility confirmed, the check counts are recorded, and the decision screen becomes reachable.","Not run"
+"UAT-113","2 - Requests","Negative","A rejection needs a reason","A request that is not yet decided is open.","1. Press Reject.
+2. Leave the reason empty.
+3. Confirm.","The rejection is refused and the dialog asks for a reason.","Not run"
+"UAT-114","2 - Requests","Happy path","Reject a request","A request that is not yet decided is open.","1. Press Reject.
+2. Type a reason.
+3. Confirm.","The status becomes Rejected, the reason is in the audit trail, and the request no longer counts as open work.","Not run"
+"UAT-115","2 - Requests","Boundary","Overdue requests are marked","The request list is open.","1. Look at the target column for a request created more than two working days ago and still open.","The row shows the target as overdue in the danger colour and the over-target count includes it.","Not run"
+"UAT-116","3 - Eligibility","Happy path","The checks panel shows what was checked","An eligibility-confirmed request is open.","1. Open the eligibility screen.
+2. Read the checks panel.","The panel lists each check, the source it came from, and the result, including any coordination recorded.","Not run"
+"UAT-117","3 - Eligibility","Happy path","Earlier requests for the same member","A member with more than one request is open.","1. Read the previous requests table.","Every earlier request for that member is listed with its date, payer and decision status.","Not run"
+"UAT-118","4 - Decision","Happy path","Draft and issue a decision","A request at Eligibility confirmed is open on the decision screen.","1. Write the decision text.
+2. Press Save draft.
+3. Press Issue decision.
+4. Tick the attestation.
+5. Press Issue and release.","The decision is issued, the status becomes Decision issued, the signature block shows the reviewer and the time, and the request becomes Approved.","Not run"
+"UAT-119","4 - Decision","Negative","A decision cannot be issued without the decision text","The decision screen is open for a draft.","1. Clear the decision text.
+2. Press Issue decision.","The dialog does not open; the field is marked in red with an explanation.","Not run"
+"UAT-120","4 - Decision","Negative","The attestation is required","The decision screen is open with the decision text written.","1. Press Issue decision.
+2. Do not tick the attestation.
+3. Press Issue and release.","The issue is refused and a message explains that the attestation must be ticked.","Not run"
+"UAT-121","4 - Decision","Happy path","An issued decision is read-only","A decision that has been issued is open.","1. Try to change the decision text.","The text cannot be edited; the only action offered is to add a dispute note.","Not run"
+"UAT-122","4 - Decision","Happy path","Add a dispute note","An issued decision is open.","1. Press Add a dispute note.
+2. Write a note.
+3. Save.","The note appears under the decision with the reviewer's name and the time, and the decision text is unchanged.","Not run"
+"UAT-123","4 - Decision","Negative","An empty dispute note is refused","The dispute note dialog is open.","1. Press Save with an empty note.","The note is refused with a message and the dialog stays open.","Not run"
+"UAT-124","4 - Decision","Happy path","An escalated case records who was told","A draft decision is open.","1. Tick Escalated case.
+2. Leave the person told empty.
+3. Press Issue decision.","The issue is refused; the screen asks for the person told and the method.","Not run"
+"UAT-125","4 - Decision","Happy path","The escalation appears on the issued decision","A decision with an escalation has been issued.","1. Read the issued decision.","The escalation is shown in a warning block with the text, the person told and the time, above the signature.","Not run"
+"UAT-126","5 - Data","Happy path","Reset the demo","The demo has been used and something has been created.","1. Press Reset in the header and confirm.","The seeded dataset returns, the created request is gone, and the counts match the seed.","Not run"
+"UAT-127","5 - Data","Happy path","Work survives a reload","A request has been created or a decision issued.","1. Reload the page.","The change is still there and the audit trail still shows it.","Not run"
+"UAT-128","5 - Data","Boundary","The demo clock is fixed","The demo is open.","1. Read the clock in the header.
+2. Compare the targets on the list with it.","The clock reads the seeded time, so targets and overdue counts read the same on every machine.","Not run"
+"UAT-129","6 - Package","Happy path","The three versions open from their own folders","The package folder is open in a file browser.","1. Open v1/index.html.
+2. Open v2/index.html.
+3. Open v3/index.html.","Each version opens on its own home page with its own version chip and links to the other two.","Not run"
+"UAT-130","6 - Package","Happy path","v1 is static","v1/index.html is open.","1. Open the intake screen.
+2. Fill in the form.
+3. Press the send button.","Nothing is saved and no validation runs; the page explains that version 1 shows the shape only.","Not run"
+"UAT-131","6 - Package","Happy path","v2 validates but does not save","v2/index.html is open.","1. Try to continue with an empty reason.
+2. Reload after a successful step.","Validation blocks the empty reason, and after a reload nothing entered is kept.","Not run"
+"UAT-132","6 - Package","Happy path","The changelogs explain each version","The package folder is open.","1. Open v1/CHANGELOG.md, v2/CHANGELOG.md and v3/CHANGELOG.md.","Each states what that version contains, what changed from the one before, and what is still missing.","Not run"
+"UAT-133","6 - Package","Happy path","The dataset opens in SQLite","A terminal with sqlite3 is available.","1. Run sqlite3 demo.db < data/hekmahub_seed.sql.
+2. Run SELECT COUNT(*) FROM orders; and SELECT COUNT(*) FROM reports;.","The seed loads without a foreign-key error and the counts match the row-count block on the v3 home page.","Not run"
+"UAT-134","6 - Package","Happy path","The worklist view returns rows","The seed has been loaded.","1. Run SELECT member_name, request_status, payer_name FROM v_worklist LIMIT 5;.","Five rows return, each with a member, a status and a payer.","Not run"
+"UAT-135","6 - Package","Boundary","The UAT pack matches these cases","uat/uat.html is open.","1. Compare the case identifiers with this document.","Every case here appears once in the pack and the Result column reads Not run.","Not run"
+"UAT-136","7 - Access","Permission","The administrator cannot issue a decision","Switch the user to the platform administrator.","1. Open a draft decision.","The issue action is not offered; the screen explains that only a reviewer may issue.","Not run"
+"UAT-137","7 - Access","Permission","The provider sees the issued decision","Switch the user to the provider of an approved request.","1. Open the decision.","The issued decision is readable and no editing action is offered.","Not run"

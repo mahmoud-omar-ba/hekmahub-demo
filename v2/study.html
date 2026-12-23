@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HekmaHUB v2 - eligibility check</title>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="study">
+<div class="app">
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="mark-chip"><svg width="24" height="24" viewBox="0 0 512 512" aria-hidden="true"><g transform="translate(1.2406 0.7420) scale(0.997101)"><path d="M 305.25 120.68 A 144 144 0 0 1 305.25 391.32" fill="none" stroke="#0E7490" stroke-width="56" stroke-linecap="round"/><path d="M 206.75 391.32 A 144 144 0 0 1 206.75 120.68" fill="none" stroke="#0E7490" stroke-width="56" stroke-linecap="round"/><circle cx="256" cy="256" r="44" fill="#06B6D4"/></g></svg></span>
+      <span class="brand-name">HekmaHUB</span>
+      <span class="brand-tag">The hub for payers, providers and patients</span>
+    </a>
+    <span class="spacer"></span>
+    <span class="version-chip">Version <b>2</b> &middot; functional requirements</span>
+    <span class="who"><span class="avatar">AA</span><span class="name">Abeer Al Shammari</span></span>
+  </header>
+
+  <div class="layout">
+    <nav class="sidenav">
+      <div class="group"><div class="group-label">Flow 1 - request intake</div>
+        <a href="intake.html">Request intake</a></div>
+      <div class="group"><div class="group-label">Flow 2 - worklist</div>
+        <a href="worklist.html">Requests</a><a href="study.html" class="active">Eligibility check and reading</a></div>
+      <div class="group"><div class="group-label">Flow 3 - reporting</div>
+        <a href="report.html">Decision and sign-off</a></div>
+      <div class="group"><div class="group-label">Other versions</div>
+        <a href="../v1/index.html">v1 - proposed model</a><a href="../v3/index.html">v3 - working demo</a></div>
+    </nav>
+
+    <main class="main">
+      <div class="breadcrumb"><a href="worklist.html">Requests</a> / <span>Eligibility check</span></div>
+      <div class="page-head">
+        <div>
+          <h1 id="studyTitle">Eligibility check</h1>
+          <p class="sub" id="studySub"></p>
+        </div>
+        <div class="actions" id="actions"></div>
+      </div>
+
+      <div class="patient-banner" id="banner" style="margin-bottom:16px"></div>
+
+      <div class="grid side">
+        <div>
+          <div class="card">
+            <div class="card-head"><h3>Checks carried out</h3><span class="hint">Stand-in for the payer's eligibility service</span></div>
+            <div class="card-body">
+              <table class="data">
+                <thead><tr><th>Check</th><th>Source</th><th>Result</th></tr></thead>
+                <tbody>
+                  <tr><td>Policy active on the service date</td><td>Payer eligibility service</td><td><span class="badge final">Confirmed</span></td></tr>
+                  <tr><td>Contributions paid</td><td>Payer contribution record</td><td><span class="badge final">Confirmed</span></td></tr>
+                  <tr><td>Waiting period served</td><td>Policy schedule</td><td><span class="badge final">Confirmed</span></td></tr>
+                  <tr><td>Service category covered</td><td>Policy schedule</td><td><span class="badge final">Confirmed</span></td></tr>
+                  <tr><td>Provider in network</td><td>Provider directory</td><td><span class="badge final">Confirmed</span></td></tr>
+                  <tr><td>Second policy coordination</td><td>National eligibility register</td><td><span class="badge urgent">Coordination recorded</span></td></tr>
+                </tbody>
+              </table>
+              <p class="tiny muted" style="margin:12px 0 0">The demo calls no external service. This panel stands in for the
+                checks the real platform would run and record.</p>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:16px">
+            <div class="card-head"><h3>Previous eligibility checks</h3><span class="hint">Same beneficiary</span></div>
+            <div class="table-wrap">
+              <table class="data stack-mobile">
+                <thead><tr><th>Date</th><th>Service</th><th>Decision</th></tr></thead>
+                <tbody>
+                  <tr><td data-label="Date">18 Aug 2026</td><td data-label="Examination">CT abdomen and pelvis</td><td data-label="Report"><span class="badge final">Final</span> <a href="report.html">Read</a></td></tr>
+                  <tr><td data-label="Date">02 Feb 2026</td><td data-label="Examination">US abdomen</td><td data-label="Report"><span class="badge final">Final</span> <a href="report.html">Read</a></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <div class="card-head"><h3>Request</h3></div>
+            <div class="card-body" id="detail"></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>Status history</h3></div>
+            <div class="card-body">
+              <ul class="timeline">
+                <li><span class="what">Images acquired</span><span class="when">06:46 &middot; Nour Hassan, coordination officer</span></li>
+                <li><span class="what">Beneficiary arrived</span><span class="when">06:32 &middot; Tarek El Sayed, front desk</span></li>
+                <li><span class="what">Scheduled</span><span class="when">06:26 &middot; Sara Magdy, scheduling</span></li>
+                <li><span class="what">Request created</span><span class="when">06:20 &middot; Dr Walid Fathy, Fathy Clinic</span></li>
+              </ul>
+            </div>
+          </div>
+          <div class="notice" style="margin-top:16px">
+            <span class="ico">i</span>
+            <div>Actions follow the status: a new request can be checked in, an acquired eligibility check can be reported, and a
+              signed eligibility check can only be read or added to.</div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+<script src="data/hekmahub-sample.js"></script>
+<script src="assets/prototype.js"></script>
+</body>
+</html>

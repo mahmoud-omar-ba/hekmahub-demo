@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HekmaHUB v1 - worklist</title>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="mark-chip"><svg width="24" height="24" viewBox="0 0 512 512" aria-hidden="true"><g transform="translate(1.2406 0.7420) scale(0.997101)"><path d="M 305.25 120.68 A 144 144 0 0 1 305.25 391.32" fill="none" stroke="#0E7490" stroke-width="56" stroke-linecap="round"/><path d="M 206.75 391.32 A 144 144 0 0 1 206.75 120.68" fill="none" stroke="#0E7490" stroke-width="56" stroke-linecap="round"/><circle cx="256" cy="256" r="44" fill="#06B6D4"/></g></svg></span>
+      <span class="brand-name">HekmaHUB</span>
+      <span class="brand-tag">The hub for payers, providers and patients</span>
+    </a>
+    <span class="spacer"></span>
+    <span class="version-chip">Version <b>1</b> &middot; proposed model</span>
+    <span class="who"><span class="avatar">AA</span><span class="name">Abeer Al Shammari</span></span>
+  </header>
+
+  <div class="layout">
+    <nav class="sidenav">
+      <div class="group">
+        <div class="group-label">Version 1</div>
+        <a href="index.html">Overview</a>
+        <a href="order-intake.html">Request intake</a>
+        <a href="worklist.html" class="active">Requests and decisions</a>
+        <a href="report.html">Decision sign-off</a>
+      </div>
+      <div class="group">
+        <div class="group-label">Later versions</div>
+        <a href="../v2/index.html">v2 - functional spec</a>
+        <a href="../v3/index.html">v3 - working demo</a>
+      </div>
+    </nav>
+
+    <main class="main">
+      <div class="page-head">
+        <div>
+          <h1>Today's worklist</h1>
+          <p class="sub">Monday 14 December 2026, HekmaHUB Riyadh. Ordered by priority, then by the time the request
+            arrived.</p>
+        </div>
+        <div class="actions">
+          <a class="btn" href="report.html">Open a decision</a>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="k">On the list</div><div class="v">11</div><div class="d">All modalities</div></div>
+        <div class="stat is-alert"><div class="k">STAT waiting</div><div class="v">2</div><div class="d">4 hour target</div></div>
+        <div class="stat"><div class="k">Awaiting decision</div><div class="v">5</div><div class="d">Images acquired</div></div>
+        <div class="stat"><div class="k">Signed today</div><div class="v">7</div><div class="d">Released to provider and payer</div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Eligibility checks</h2>
+          <span class="hint">8 of 11 shown</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data stack-mobile">
+            <thead>
+              <tr>
+                <th>Beneficiary</th><th>Service</th><th>Priority</th><th>Status</th><th>Ordered</th><th></th>
+              </tr>
+            </thead>
+            <tbody><tr class="is-link">
+                <td data-label="Beneficiary"><b>Sultan Al Harbi</b><span class="sub">MBN-3041 &middot; M, 42</span></td>
+                <td data-label="Payer">National Guard Health<span class="sub">NGH-1</span></td>
+                <td data-label="Priority"><span class="badge stat">Urgent</span></td>
+                <td data-label="Status"><span class="badge acquired">Eligibility confirmed</span></td>
+                <td data-label="Ordered" class="num">06:20</td>
+                <td><a class="btn ghost small" href="report.html">Decision</a></td>
+              </tr>
+              <tr class="is-link">
+                <td data-label="Beneficiary"><b>Norah Al Qahtani</b><span class="sub">MBN-3042 &middot; F, 35</span></td>
+                <td data-label="Payer">Bupa Arabia<span class="sub">BUP-1</span></td>
+                <td data-label="Priority"><span class="badge stat">Urgent</span></td>
+                <td data-label="Status"><span class="badge arrived">Information requested</span></td>
+                <td data-label="Ordered" class="num">07:20</td>
+                <td><a class="btn ghost small" href="#">Open</a></td>
+              </tr>
+              <tr class="is-link">
+                <td data-label="Beneficiary"><b>Ibrahim Al Shammari</b><span class="sub">MBN-3043 &middot; M, 50</span></td>
+                <td data-label="Payer">National Guard Health<span class="sub">NGH-1</span></td>
+                <td data-label="Priority"><span class="badge urgent">Priority</span></td>
+                <td data-label="Status"><span class="badge reporting">Under medical review</span></td>
+                <td data-label="Ordered" class="num">00:20</td>
+                <td><a class="btn ghost small" href="report.html">Decision</a></td>
+              </tr>
+              <tr class="is-link">
+                <td data-label="Beneficiary"><b>Sara Al Mutairi</b><span class="sub">MBN-3044 &middot; F, 28</span></td>
+                <td data-label="Payer">Tawuniya<span class="sub">TAW-1</span></td>
+                <td data-label="Priority"><span class="badge urgent">Priority</span></td>
+                <td data-label="Status"><span class="badge reporting">Under medical review</span></td>
+                <td data-label="Ordered" class="num">02:20</td>
+                <td><a class="btn ghost small" href="report.html">Decision</a></td>
+              </tr>
+              <tr class="is-link">
+                <td data-label="Beneficiary"><b>Khalid Al Anazi</b><span class="sub">MBN-3045 &middot; M, 38</span></td>
+                <td data-label="Payer">MedNet<span class="sub">MDN-1</span></td>
+                <td data-label="Priority"><span class="badge urgent">Priority</span></td>
+                <td data-label="Status"><span class="badge acquired">Eligibility confirmed</span></td>
+                <td data-label="Ordered" class="num">05:20</td>
+                <td><a class="btn ghost small" href="report.html">Decision</a></td>
+              </tr>
+              <tr class="is-link">
+                <td data-label="Beneficiary"><b>Hind Al Dossari</b><span class="sub">MBN-3046 &middot; F, 33</span></td>
+                <td data-label="Payer">Bupa Arabia<span class="sub">BUP-1</span></td>
+                <td data-label="Priority"><span class="badge routine">Standard</span></td>
+                <td data-label="Status"><span class="badge arrived">Information requested</span></td>
+                <td data-label="Ordered" class="num">07:50</td>
+                <td><a class="btn ghost small" href="#">Open</a></td>
+              </tr>
+              <tr class="is-link">
+                <td data-label="Beneficiary"><b>Majed Al Ghamdi</b><span class="sub">MBN-3047 &middot; M, 55</span></td>
+                <td data-label="Payer">National Guard Health<span class="sub">NGH-1</span></td>
+                <td data-label="Priority"><span class="badge urgent">Priority</span></td>
+                <td data-label="Status"><span class="badge arrived">Information requested</span></td>
+                <td data-label="Ordered" class="num">06:50</td>
+                <td><a class="btn ghost small" href="#">Open</a></td>
+              </tr>
+              <tr class="is-link">
+                <td data-label="Beneficiary"><b>Lina Al Suwailem</b><span class="sub">MBN-3048 &middot; F, 30</span></td>
+                <td data-label="Payer">Tawuniya<span class="sub">TAW-1</span></td>
+                <td data-label="Priority"><span class="badge routine">Standard</span></td>
+                <td data-label="Status"><span class="badge new">Submitted</span></td>
+                <td data-label="Ordered" class="num">08:50</td>
+                <td><a class="btn ghost small" href="#">Open</a></td>
+              </tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <p class="tiny muted" style="margin-top:16px">Version 1: the list is static. Filters, search and status changes
+        arrive in version 2.</p>
+    </main>
+  </div>
+</div>
+</body>
+</html>
